@@ -229,6 +229,7 @@
     }
 </style>
 <main class="wrap">
+  <p><strong>Nota de compatibilidade Moodle:</strong> se o tema/filtro remover o CSS, o conteudo abaixo continua legivel em formato texto estruturado.</p>
 
     <section class="hero">
       <h1>MongoDB - Enunciados, Gabaritos e Explicacoes</h1>
@@ -274,21 +275,17 @@
 
     <section class="info">
       <strong>Colecoes usadas:</strong>
-      <div class="grid">
-        <div>
-          <span class="chip">unidades</span>
-          <span class="chip">cursos</span>
-          <span class="chip">disciplinas</span>
-          <span class="chip">professores</span>
-        </div>
-        <div>
-          <span class="chip">alunos</span>
-          <span class="chip">turmas</span>
-          <span class="chip">matriculas</span>
-          <span class="chip">notas</span>
-          <span class="chip">frequencias</span>
-        </div>
-      </div>
+      <ul>
+        <li>unidades</li>
+        <li>cursos</li>
+        <li>disciplinas</li>
+        <li>professores</li>
+        <li>alunos</li>
+        <li>turmas</li>
+        <li>matriculas</li>
+        <li>notas</li>
+        <li>frequencias</li>
+      </ul>
       <div><strong>Observacao:</strong> todos os comandos abaixo assumem que voce ja executou <code>use('gesteba-educ')</code>.</div>
       <details class="resource-tools">
         <summary>Ver script de criacao da base e opcoes de copia</summary>
@@ -471,7 +468,7 @@ db.getCollection('frequencias').insertMany([
     </section>
 
     <section class="exercise">
-      <h2><span class="tag">Selecao</span>Exercicio 1 - Listar alunos da UND001</h2>
+      <h2>[Selecao] Exercicio 1 - Listar alunos da UND001</h2>
       <div class="body">
         <p><strong>Enunciado:</strong> selecione os alunos vinculados a unidade <code>UND001</code>, exibindo nome e email, ordenados por nome.</p>
         <details>
@@ -499,7 +496,7 @@ db.getCollection('frequencias').insertMany([
     </section>
 
     <section class="exercise">
-      <h2><span class="tag">Selecao</span>Exercicio 2 - Cursos de TI ativos</h2>
+      <h2>[Selecao] Exercicio 2 - Cursos de TI ativos</h2>
       <div class="body">
         <p><strong>Enunciado:</strong> consulte os cursos da area TI que estao ativos.</p>
         <details>
@@ -526,7 +523,7 @@ db.getCollection('frequencias').insertMany([
     </section>
 
     <section class="exercise">
-      <h2><span class="tag">Insercao</span>Exercicio 3 - Inserir novo aluno</h2>
+      <h2>[Insercao] Exercicio 3 - Inserir novo aluno</h2>
       <div class="body">
         <p><strong>Enunciado:</strong> insira um novo aluno na unidade UND003 com os campos principais da colecao <code>alunos</code>.</p>
         <details>
@@ -558,7 +555,7 @@ db.getCollection('frequencias').insertMany([
     </section>
 
     <section class="exercise">
-      <h2><span class="tag">Insercao</span>Exercicio 4 - Inserir nova turma</h2>
+      <h2>[Insercao] Exercicio 4 - Inserir nova turma</h2>
       <div class="body">
         <p><strong>Enunciado:</strong> cadastre uma nova turma para o curso CUR003 na UND003 para o semestre 2 de 2026.</p>
         <details>
@@ -595,7 +592,7 @@ db.getCollection('frequencias').insertMany([
     </section>
 
     <section class="exercise">
-      <h2><span class="tag">Atualizacao</span>Exercicio 5 - Alterar situacao de turma</h2>
+      <h2>[Atualizacao] Exercicio 5 - Alterar situacao de turma</h2>
       <div class="body">
         <p><strong>Enunciado:</strong> atualize a turma <code>TUR005</code> para situacao <code>Encerrada</code>.</p>
         <details>
@@ -622,7 +619,7 @@ db.getCollection('frequencias').insertMany([
     </section>
 
     <section class="exercise">
-      <h2><span class="tag">Atualizacao</span>Exercicio 6 - Ajustar vagas em lote</h2>
+      <h2>[Atualizacao] Exercicio 6 - Ajustar vagas em lote</h2>
       <div class="body">
         <p><strong>Enunciado:</strong> aumente em 5 vagas todas as turmas com situacao <code>Em andamento</code>.</p>
         <details>
@@ -649,7 +646,7 @@ db.getCollection('frequencias').insertMany([
     </section>
 
     <section class="exercise">
-      <h2><span class="tag">Atualizacao</span>Exercicio 7 - Renomear campo</h2>
+      <h2>[Atualizacao] Exercicio 7 - Renomear campo</h2>
       <div class="body">
         <p><strong>Enunciado:</strong> renomeie o campo <code>situacao</code> para <code>status_matricula</code> na colecao <code>matriculas</code>.</p>
         <details>
@@ -678,7 +675,7 @@ db.getCollection('frequencias').insertMany([
     </section>
 
     <section class="exercise">
-      <h2><span class="tag">Delete</span>Exercicio 8 - Excluir professor inativo</h2>
+      <h2>[Delete] Exercicio 8 - Excluir professor inativo</h2>
       <div class="body">
         <p><strong>Enunciado:</strong> remova o professor inativo da base.</p>
         <details>
@@ -704,7 +701,7 @@ db.getCollection('frequencias').insertMany([
     </section>
 
     <section class="exercise">
-      <h2><span class="tag">Delete</span>Exercicio 9 - Excluir frequencias de um dia</h2>
+      <h2>[Delete] Exercicio 9 - Excluir frequencias de um dia</h2>
       <div class="body">
         <p><strong>Enunciado:</strong> exclua os registros de frequencia da turma TUR003 na data 24/03/2025.</p>
         <details>
@@ -731,7 +728,7 @@ db.getCollection('frequencias').insertMany([
     </section>
 
     <section class="exercise">
-      <h2><span class="tag">Aggregate</span>Exercicio 10 - Total de matriculas por situacao</h2>
+      <h2>[Aggregate] Exercicio 10 - Total de matriculas por situacao</h2>
       <div class="body">
         <p><strong>Enunciado:</strong> agrupe e conte matriculas por situacao, ordenando do maior para o menor.</p>
         <details>
@@ -759,7 +756,7 @@ db.getCollection('frequencias').insertMany([
     </section>
 
     <section class="exercise">
-      <h2><span class="tag">Join</span>Exercicio 11 - Matricula + dados do aluno</h2>
+      <h2>[Join] Exercicio 11 - Matricula + dados do aluno</h2>
       <div class="body">
         <p><strong>Enunciado:</strong> faca um lookup entre <code>matriculas</code> e <code>alunos</code> e mostre matricula, aluno e situacao.</p>
         <details>
@@ -803,7 +800,7 @@ db.getCollection('frequencias').insertMany([
     </section>
 
     <section class="exercise">
-      <h2><span class="tag">Join</span>Exercicio 12 - Matricula + turma + curso</h2>
+      <h2>[Join] Exercicio 12 - Matricula + turma + curso</h2>
       <div class="body">
         <p><strong>Enunciado:</strong> monte uma consulta relacionada (tipo join) trazendo o nome do curso de cada matricula.</p>
         <details>
@@ -854,7 +851,7 @@ db.getCollection('frequencias').insertMany([
     </section>
 
     <section class="exercise">
-      <h2><span class="tag">Join</span>Exercicio 13 - Notas abaixo de 6 com nome do aluno</h2>
+      <h2>[Join] Exercicio 13 - Notas abaixo de 6 com nome do aluno</h2>
       <div class="body">
         <p><strong>Enunciado:</strong> encontre notas finais abaixo de 6 e relacione com o nome do aluno e turma.</p>
         <details>
@@ -909,7 +906,7 @@ db.getCollection('frequencias').insertMany([
     </section>
 
     <section class="exercise">
-      <h2><span class="tag">Join</span>Exercicio 14 - Alunos sem matricula (left join invertido)</h2>
+      <h2>[Join] Exercicio 14 - Alunos sem matricula (left join invertido)</h2>
       <div class="body">
         <p><strong>Enunciado:</strong> liste alunos que nao possuem nenhuma matricula cadastrada.</p>
         <details>
@@ -944,7 +941,7 @@ db.getCollection('frequencias').insertMany([
     </section>
 
     <section class="exercise">
-      <h2><span class="tag">Join</span>Exercicio 15 - Quantidade de matriculados por curso</h2>
+      <h2>[Join] Exercicio 15 - Quantidade de matriculados por curso</h2>
       <div class="body">
         <p><strong>Enunciado:</strong> conte quantos alunos estao com situacao Matriculado em cada curso.</p>
         <details>
@@ -995,7 +992,7 @@ db.getCollection('frequencias').insertMany([
     </section>
 
     <section class="exercise">
-      <h2><span class="tag">Desafio</span>Exercicio 16 - Boletim resumido por aluno na TUR003</h2>
+      <h2>[Desafio] Exercicio 16 - Boletim resumido por aluno na TUR003</h2>
       <div class="body">
         <p><strong>Enunciado:</strong> gere um resumo por aluno da TUR003 contendo media das notas finais e quantidade de disciplinas avaliadas.</p>
         <details>
@@ -1057,7 +1054,7 @@ db.getCollection('frequencias').insertMany([
     </section>
 
     <section class="exercise">
-      <h2><span class="tag">Desafio</span>Exercicio 17 - Frequencia percentual por aluno na TUR002</h2>
+      <h2>[Desafio] Exercicio 17 - Frequencia percentual por aluno na TUR002</h2>
       <div class="body">
         <p><strong>Enunciado:</strong> calcule o percentual de frequencia por aluno na turma TUR002 e mostre o nome do aluno.</p>
         <details>
@@ -1130,7 +1127,7 @@ db.getCollection('frequencias').insertMany([
     </section>
 
     <section class="exercise">
-      <h2><span class="tag">Desafio</span>Exercicio 18 - INNER JOIN de matriculas validas</h2>
+      <h2>[Desafio] Exercicio 18 - INNER JOIN de matriculas validas</h2>
       <div class="body">
         <p><strong>Enunciado:</strong> simule um INNER JOIN entre matriculas, alunos e turmas, retornando apenas registros com relacionamento valido em todas as colecoes.</p>
         <details>
