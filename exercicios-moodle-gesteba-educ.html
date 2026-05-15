@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MongoDB - Lista de Exercicios com Gabarito (gesteba-educ)</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --primary: #0f766e;
+      --primary-soft: #ccfbf1;
+      --border: #dbe4ee;
+      --code-bg: #0b1220;
+      --code-text: #d6e3ff;
+      --ok: #166534;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at 20% 10%, #e6fffa 0%, transparent 30%),
+                  radial-gradient(circle at 80% 0%, #ecfeff 0%, transparent 25%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0891b2 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(2, 132, 199, 0.15);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+    }
+
+    .hero p {
+      margin: 0;
+      opacity: 0.96;
+    }
+
+    .meta {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      opacity: 0.95;
+    }
+
+    .info {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .chip {
+      background: var(--primary-soft);
+      color: #134e4a;
+      border: 1px solid #99f6e4;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      display: inline-block;
+      margin: 2px;
+    }
+
+    .exercise {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin: 12px 0;
+      overflow: hidden;
+    }
+
+    .exercise h2 {
+      margin: 0;
+      padding: 12px 14px;
+      font-size: 1.02rem;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .exercise .body {
+      padding: 14px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    details {
+      margin-top: 10px;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      background: #fcfdff;
+      padding: 8px 10px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--ok);
+      user-select: none;
+    }
+
+    pre {
+      margin: 10px 0 0;
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 10px;
+      padding: 12px;
+      overflow-x: auto;
+      font-size: 0.9rem;
+    }
+
+    code { font-family: Consolas, Monaco, "Courier New", monospace; }
+
+    ul { margin: 8px 0 0 18px; }
+
+    .footer-note {
+      margin-top: 18px;
+      background: #ecfeff;
+      border: 1px solid #a5f3fc;
+      border-radius: 10px;
+      padding: 12px;
+      color: #0c4a6e;
+      font-size: 0.94rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <h1>MongoDB - Enunciados e Gabaritos</h1>
+      <p>Base: <strong>gesteba-educ</strong> (arquivo playground-gesteba-educ.mongodb.js)</p>
+      <p class="meta">Formato pronto para colar no Moodle (Página ou Livro).</p>
+    </section>
+
+    <section class="info">
+      <strong>Colecoes usadas:</strong>
+      <div class="grid">
+        <div>
+          <span class="chip">unidades</span>
+          <span class="chip">cursos</span>
+          <span class="chip">disciplinas</span>
+          <span class="chip">professores</span>
+        </div>
+        <div>
+          <span class="chip">alunos</span>
+          <span class="chip">turmas</span>
+          <span class="chip">matriculas</span>
+          <span class="chip">notas</span>
+          <span class="chip">frequencias</span>
+        </div>
+      </div>
+      <div><strong>Observacao:</strong> todos os comandos abaixo assumem que voce ja executou <code>use('gesteba-educ')</code>.</div>
+    </section>
+
+    <section class="exercise">
+      <h2><span class="tag">Selecao</span>Exercicio 1 - Listar alunos da UND001</h2>
+      <div class="body">
+        <p><strong>Enunciado:</strong> selecione os alunos vinculados a unidade <code>UND001</code>, exibindo nome e email, ordenados por nome.</p>
+        <details>
+          <summary>Ver gabarito</summary>
+          <pre><code>db.getCollection('alunos').find(
+  { unidade_id: 'UND001' },
+  { _id: 1, nome: 1, email: 1 }
+).sort({ nome: 1 });</code></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="exercise">
+      <h2><span class="tag">Selecao</span>Exercicio 2 - Cursos de TI ativos</h2>
+      <div class="body">
+        <p><strong>Enunciado:</strong> consulte os cursos da area TI que estao ativos.</p>
+        <details>
+          <summary>Ver gabarito</summary>
+          <pre><code>db.getCollection('cursos').find(
+  { area: 'TI', ativo: true },
+  { _id: 1, nome: 1, carga_horaria: 1, nivel: 1 }
+);</code></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="exercise">
+      <h2><span class="tag">Insercao</span>Exercicio 3 - Inserir novo aluno</h2>
+      <div class="body">
+        <p><strong>Enunciado:</strong> insira um novo aluno na unidade UND003 com os campos principais da colecao <code>alunos</code>.</p>
+        <details>
+          <summary>Ver gabarito</summary>
+          <pre><code>db.getCollection('alunos').insertOne({
+  _id: 'ALU013',
+  nome: 'Tiago Ribeiro Lopes',
+  cpf: '222.333.444-13',
+  email: 'tiago.ribeiro@email.com',
+  data_nascimento: new Date('2001-12-02'),
+  sexo: 'M',
+  unidade_id: 'UND003'
+});</code></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="exercise">
+      <h2><span class="tag">Insercao</span>Exercicio 4 - Inserir nova turma</h2>
+      <div class="body">
+        <p><strong>Enunciado:</strong> cadastre uma nova turma para o curso CUR003 na UND003 para o semestre 2 de 2026.</p>
+        <details>
+          <summary>Ver gabarito</summary>
+          <pre><code>db.getCollection('turmas').insertOne({
+  _id: 'TUR006',
+  codigo: 'INF-2026-02',
+  curso_id: 'CUR003',
+  unidade_id: 'UND003',
+  professor_id: 'PRF006',
+  ano: 2026,
+  semestre: 2,
+  data_inicio: new Date('2026-08-03'),
+  data_fim: new Date('2026-12-10'),
+  turno: 'Noturno',
+  vagas: 25,
+  situacao: 'Em andamento'
+});</code></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="exercise">
+      <h2><span class="tag">Atualizacao</span>Exercicio 5 - Alterar situacao de turma</h2>
+      <div class="body">
+        <p><strong>Enunciado:</strong> atualize a turma <code>TUR005</code> para situacao <code>Encerrada</code>.</p>
+        <details>
+          <summary>Ver gabarito</summary>
+          <pre><code>db.getCollection('turmas').updateOne(
+  { _id: 'TUR005' },
+  { $set: { situacao: 'Encerrada' } }
+);</code></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="exercise">
+      <h2><span class="tag">Atualizacao</span>Exercicio 6 - Ajustar vagas em lote</h2>
+      <div class="body">
+        <p><strong>Enunciado:</strong> aumente em 5 vagas todas as turmas com situacao <code>Em andamento</code>.</p>
+        <details>
+          <summary>Ver gabarito</summary>
+          <pre><code>db.getCollection('turmas').updateMany(
+  { situacao: 'Em andamento' },
+  { $inc: { vagas: 5 } }
+);</code></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="exercise">
+      <h2><span class="tag">Atualizacao</span>Exercicio 7 - Renomear campo</h2>
+      <div class="body">
+        <p><strong>Enunciado:</strong> renomeie o campo <code>situacao</code> para <code>status_matricula</code> na colecao <code>matriculas</code>.</p>
+        <details>
+          <summary>Ver gabarito</summary>
+          <pre><code>db.getCollection('matriculas').updateMany(
+  {},
+  { $rename: { situacao: 'status_matricula' } }
+);</code></pre>
+          <p><strong>Observacao didatica:</strong> para manter compatibilidade com consultas existentes, voce pode evitar este comando em ambiente real sem migracao planejada.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="exercise">
+      <h2><span class="tag">Delete</span>Exercicio 8 - Excluir professor inativo</h2>
+      <div class="body">
+        <p><strong>Enunciado:</strong> remova o professor inativo da base.</p>
+        <details>
+          <summary>Ver gabarito</summary>
+          <pre><code>db.getCollection('professores').deleteOne({
+  ativo: false
+});</code></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="exercise">
+      <h2><span class="tag">Delete</span>Exercicio 9 - Excluir frequencias de um dia</h2>
+      <div class="body">
+        <p><strong>Enunciado:</strong> exclua os registros de frequencia da turma TUR003 na data 24/03/2025.</p>
+        <details>
+          <summary>Ver gabarito</summary>
+          <pre><code>db.getCollection('frequencias').deleteMany({
+  turma_id: 'TUR003',
+  data_aula: new Date('2025-03-24')
+});</code></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="exercise">
+      <h2><span class="tag">Aggregate</span>Exercicio 10 - Total de matriculas por situacao</h2>
+      <div class="body">
+        <p><strong>Enunciado:</strong> agrupe e conte matriculas por situacao, ordenando do maior para o menor.</p>
+        <details>
+          <summary>Ver gabarito</summary>
+          <pre><code>db.getCollection('matriculas').aggregate([
+  { $group: { _id: '$situacao', total: { $sum: 1 } } },
+  { $sort: { total: -1 } }
+]);</code></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="exercise">
+      <h2><span class="tag">Join</span>Exercicio 11 - Matricula + dados do aluno</h2>
+      <div class="body">
+        <p><strong>Enunciado:</strong> faca um lookup entre <code>matriculas</code> e <code>alunos</code> e mostre matricula, aluno e situacao.</p>
+        <details>
+          <summary>Ver gabarito</summary>
+          <pre><code>db.getCollection('matriculas').aggregate([
+  {
+    $lookup: {
+      from: 'alunos',
+      localField: 'aluno_id',
+      foreignField: '_id',
+      as: 'aluno'
+    }
+  },
+  { $unwind: '$aluno' },
+  {
+    $project: {
+      _id: 1,
+      aluno: '$aluno.nome',
+      turma_id: 1,
+      situacao: 1
+    }
+  }
+]);</code></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="exercise">
+      <h2><span class="tag">Join</span>Exercicio 12 - Matricula + turma + curso</h2>
+      <div class="body">
+        <p><strong>Enunciado:</strong> monte uma consulta relacionada (tipo join) trazendo o nome do curso de cada matricula.</p>
+        <details>
+          <summary>Ver gabarito</summary>
+          <pre><code>db.getCollection('matriculas').aggregate([
+  {
+    $lookup: {
+      from: 'turmas',
+      localField: 'turma_id',
+      foreignField: '_id',
+      as: 'turma'
+    }
+  },
+  { $unwind: '$turma' },
+  {
+    $lookup: {
+      from: 'cursos',
+      localField: 'turma.curso_id',
+      foreignField: '_id',
+      as: 'curso'
+    }
+  },
+  { $unwind: '$curso' },
+  {
+    $project: {
+      _id: 1,
+      turma_id: 1,
+      curso: '$curso.nome',
+      situacao: 1
+    }
+  }
+]);</code></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="exercise">
+      <h2><span class="tag">Join</span>Exercicio 13 - Notas abaixo de 6 com nome do aluno</h2>
+      <div class="body">
+        <p><strong>Enunciado:</strong> encontre notas finais abaixo de 6 e relacione com o nome do aluno e turma.</p>
+        <details>
+          <summary>Ver gabarito</summary>
+          <pre><code>db.getCollection('notas').aggregate([
+  { $match: { nota_final: { $lt: 6 } } },
+  {
+    $lookup: {
+      from: 'matriculas',
+      localField: 'matricula_id',
+      foreignField: '_id',
+      as: 'matricula'
+    }
+  },
+  { $unwind: '$matricula' },
+  {
+    $lookup: {
+      from: 'alunos',
+      localField: 'matricula.aluno_id',
+      foreignField: '_id',
+      as: 'aluno'
+    }
+  },
+  { $unwind: '$aluno' },
+  {
+    $project: {
+      _id: 0,
+      aluno: '$aluno.nome',
+      turma_id: '$matricula.turma_id',
+      disciplina_id: 1,
+      nota_final: 1,
+      situacao: 1
+    }
+  }
+]);</code></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="exercise">
+      <h2><span class="tag">Join</span>Exercicio 14 - Alunos sem matricula (left join invertido)</h2>
+      <div class="body">
+        <p><strong>Enunciado:</strong> liste alunos que nao possuem nenhuma matricula cadastrada.</p>
+        <details>
+          <summary>Ver gabarito</summary>
+          <pre><code>db.getCollection('alunos').aggregate([
+  {
+    $lookup: {
+      from: 'matriculas',
+      localField: '_id',
+      foreignField: 'aluno_id',
+      as: 'matriculas'
+    }
+  },
+  { $match: { matriculas: { $eq: [] } } },
+  { $project: { _id: 1, nome: 1, unidade_id: 1 } }
+]);</code></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="exercise">
+      <h2><span class="tag">Join</span>Exercicio 15 - Quantidade de matriculados por curso</h2>
+      <div class="body">
+        <p><strong>Enunciado:</strong> conte quantos alunos estao com situacao Matriculado em cada curso.</p>
+        <details>
+          <summary>Ver gabarito</summary>
+          <pre><code>db.getCollection('matriculas').aggregate([
+  { $match: { situacao: 'Matriculado' } },
+  {
+    $lookup: {
+      from: 'turmas',
+      localField: 'turma_id',
+      foreignField: '_id',
+      as: 'turma'
+    }
+  },
+  { $unwind: '$turma' },
+  {
+    $lookup: {
+      from: 'cursos',
+      localField: 'turma.curso_id',
+      foreignField: '_id',
+      as: 'curso'
+    }
+  },
+  { $unwind: '$curso' },
+  {
+    $group: {
+      _id: '$curso.nome',
+      total_matriculados: { $sum: 1 }
+    }
+  },
+  { $sort: { total_matriculados: -1 } }
+]);</code></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="exercise">
+      <h2><span class="tag">Desafio</span>Exercicio 16 - Boletim resumido por aluno na TUR003</h2>
+      <div class="body">
+        <p><strong>Enunciado:</strong> gere um resumo por aluno da TUR003 contendo media das notas finais e quantidade de disciplinas avaliadas.</p>
+        <details>
+          <summary>Ver gabarito</summary>
+          <pre><code>db.getCollection('notas').aggregate([
+  {
+    $lookup: {
+      from: 'matriculas',
+      localField: 'matricula_id',
+      foreignField: '_id',
+      as: 'matricula'
+    }
+  },
+  { $unwind: '$matricula' },
+  { $match: { 'matricula.turma_id': 'TUR003' } },
+  {
+    $group: {
+      _id: '$matricula.aluno_id',
+      media_final: { $avg: '$nota_final' },
+      qtd_disciplinas: { $sum: 1 }
+    }
+  },
+  {
+    $lookup: {
+      from: 'alunos',
+      localField: '_id',
+      foreignField: '_id',
+      as: 'aluno'
+    }
+  },
+  { $unwind: '$aluno' },
+  {
+    $project: {
+      _id: 0,
+      aluno_id: '$_id',
+      aluno: '$aluno.nome',
+      media_final: { $round: ['$media_final', 2] },
+      qtd_disciplinas: 1
+    }
+  },
+  { $sort: { media_final: -1 } }
+]);</code></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="exercise">
+      <h2><span class="tag">Desafio</span>Exercicio 17 - Frequencia percentual por aluno na TUR002</h2>
+      <div class="body">
+        <p><strong>Enunciado:</strong> calcule o percentual de frequencia por aluno na turma TUR002 e mostre o nome do aluno.</p>
+        <details>
+          <summary>Ver gabarito</summary>
+          <pre><code>db.getCollection('frequencias').aggregate([
+  { $match: { turma_id: 'TUR002' } },
+  {
+    $group: {
+      _id: '$matricula_id',
+      total_aulas: { $sum: 1 },
+      presencas: { $sum: { $cond: ['$presente', 1, 0] } }
+    }
+  },
+  {
+    $project: {
+      matricula_id: '$_id',
+      total_aulas: 1,
+      presencas: 1,
+      frequencia_pct: {
+        $round: [
+          { $multiply: [{ $divide: ['$presencas', '$total_aulas'] }, 100] },
+          1
+        ]
+      }
+    }
+  },
+  {
+    $lookup: {
+      from: 'matriculas',
+      localField: 'matricula_id',
+      foreignField: '_id',
+      as: 'matricula'
+    }
+  },
+  { $unwind: '$matricula' },
+  {
+    $lookup: {
+      from: 'alunos',
+      localField: 'matricula.aluno_id',
+      foreignField: '_id',
+      as: 'aluno'
+    }
+  },
+  { $unwind: '$aluno' },
+  {
+    $project: {
+      _id: 0,
+      aluno: '$aluno.nome',
+      matricula_id: 1,
+      frequencia_pct: 1
+    }
+  }
+]);</code></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="exercise">
+      <h2><span class="tag">Desafio</span>Exercicio 18 - INNER JOIN de matriculas validas</h2>
+      <div class="body">
+        <p><strong>Enunciado:</strong> simule um INNER JOIN entre matriculas, alunos e turmas, retornando apenas registros com relacionamento valido em todas as colecoes.</p>
+        <details>
+          <summary>Ver gabarito</summary>
+          <pre><code>db.getCollection('matriculas').aggregate([
+  {
+    $lookup: {
+      from: 'alunos',
+      localField: 'aluno_id',
+      foreignField: '_id',
+      as: 'aluno'
+    }
+  },
+  {
+    $lookup: {
+      from: 'turmas',
+      localField: 'turma_id',
+      foreignField: '_id',
+      as: 'turma'
+    }
+  },
+  { $match: { aluno: { $ne: [] }, turma: { $ne: [] } } },
+  { $unwind: '$aluno' },
+  { $unwind: '$turma' },
+  {
+    $project: {
+      _id: 1,
+      aluno: '$aluno.nome',
+      turma: '$turma.codigo',
+      situacao: 1,
+      data_matricula: 1
+    }
+  }
+]);</code></pre>
+        </details>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Dica para Moodle: se quiser esconder os gabaritos na primeira aplicacao, mantenha os blocos com a tag <code>&lt;details&gt;</code>, pois eles aparecem recolhidos por padrao.
+    </div>
+  </main>
+</body>
+</html>
